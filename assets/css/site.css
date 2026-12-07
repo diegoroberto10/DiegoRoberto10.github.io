@@ -156,6 +156,16 @@ kbd {
   border-color: var(--border);
 }
 
+/* Botao indisponivel (ex.: loja ainda sem link): mesmo visual de button:disabled do guia. */
+.btn[aria-disabled='true'],
+.btn[aria-disabled='true']:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .icon-btn {
   width: var(--control-size);
   height: var(--control-size);
