@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diego Roberto Ferreira Leite, desenvolvedor de software</title>
+  <meta name="description" content="Diego Roberto Ferreira Leite, desenvolvedor de software. Apps para iPhone e desktop e os sistemas por trás deles, com suporte e política de privacidade de cada app.">
+  <meta name="author" content="Diego Roberto Ferreira Leite">
+  <link rel="canonical" href="https://diegoroberto10.github.io/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Diego Roberto">
+  <meta property="og:title" content="Diego Roberto Ferreira Leite">
+  <meta property="og:description" content="Desenvolvedor de software. Apps para iPhone e desktop e os sistemas por trás deles.">
+  <meta property="og:url" content="https://diegoroberto10.github.io/">
+  <meta property="og:image" content="https://diegoroberto10.github.io/assets/img/marca-tento-icon.png">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#1e1e1f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Aplica o tema antes do primeiro paint: sem isto a pagina pisca escura
+       antes de virar clara para quem usa tema claro. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var light = saved ? saved === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (light) {
+        root.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#f4f5f7';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Diego Roberto Ferreira Leite",
+      "jobTitle": "Desenvolvedor de software",
+      "url": "https://diegoroberto10.github.io/",
+      "sameAs": ["https://github.com/diegoroberto10"]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="title-bar">
+    <div class="container">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5"/><path d="M13 17h6"/></svg>
+        </span>
+        <span class="brand-name">diego-roberto</span>
+      </a>
+      <span class="spacer"></span>
+      <nav class="tab-strip" aria-label="Seções">
+        <a class="tab" href="#apps">apps</a>
+        <a class="tab" href="#sobre">sobre</a>
+        <a class="tab" href="#contato">contato</a>
+      </nav>
+      <button class="panel-tool-btn" type="button" data-palette-open aria-label="Abrir comandos" aria-keyshortcuts="Meta+K Control+K">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="search-label">Comandos</span>
+        <kbd data-mod-key>⌘K</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro">
+        <svg class="theme-icon-dark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="theme-icon-light" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-name">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker"><span class="prompt-sign">~/</span>diego-roberto</p>
+          <h1 class="hero-name" id="hero-name"><span>Diego Roberto</span><span>Ferreira Leite</span></h1>
+          <p class="hero-role">Desenvolvedor de software</p>
+          <p class="hero-bio">
+            Desenvolvo apps para iPhone e desktop e os sistemas que ficam por trás
+            deles. Prefiro ferramentas que fazem uma coisa bem feita: rápidas de
+            verdade, sem coletar o que não precisam e testadas antes de sair.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#apps">Ver apps</a>
+            <a class="btn btn-secondary" href="https://github.com/diegoroberto10" rel="me noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              GitHub
+            </a>
+            <span class="hero-hint">ou <kbd data-mod-key>⌘K</kbd></span>
+          </div>
+        </div>
+
+        <div class="term" data-term>
+          <div class="term-bar">
+            <span class="term-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="tab is-active">zsh</span>
+            <span class="term-meta">digite <span class="term-prompt">help</span></span>
+          </div>
+          <div class="term-body" data-term-body>
+            <div class="term-output" data-term-output role="log" aria-live="polite" aria-label="Saída do terminal">
+              <div class="term-line"><span class="term-prompt">❯</span> whoami</div>
+              <div class="term-line">Diego Roberto Ferreira Leite, desenvolvedor de software</div>
+              <div class="term-line"><span class="term-prompt">❯</span> cat perfil.json</div>
+              <div class="term-line">{
+  <span class="json-key">"foco"</span>: [<span class="json-string">"apps iOS"</span>, <span class="json-string">"desktop"</span>, <span class="json-string">"back-end"</span>],
+  <span class="json-key">"linguagens"</span>: [<span class="json-string">"TypeScript"</span>, <span class="json-string">"Dart"</span>],
+  <span class="json-key">"apps_publicados"</span>: <span class="json-number">1</span>,
+  <span class="json-key">"dados_coletados"</span>: <span class="json-number">0</span>
+}</div>
+              <div class="term-line"><span class="term-prompt">❯</span> ls apps/</div>
+              <div class="term-line"><a href="/marca-tento/">marca-tento/</a></div>
+            </div>
+            <form class="term-input-line" data-term-form autocomplete="off">
+              <span class="term-prompt" aria-hidden="true">❯</span>
+              <label class="visually-hidden" for="term-input">Comando do terminal. Digite help para ver os comandos.</label>
+              <input class="term-input" id="term-input" data-term-input type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send">
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="apps-title">Apps</h2>
+            <p class="section-lead">O que já está nas lojas. Cada app tem página própria, com suporte, política de privacidade e termos de uso.</p>
+          </div>
+          <span class="section-path">~/apps</span>
+        </div>
+
+        <article class="app-panel" aria-labelledby="marca-tento-title">
+          <div class="toolbar">
+            <a href="/marca-tento/">~/apps/marca-tento</a>
+            <span class="spacer"></span>
+            <span class="status"><span class="status-dot" aria-hidden="true"></span>Publicado na App Store</span>
+          </div>
+          <div class="app-layout">
+            <div class="app-info">
+              <div class="app-head">
+                <img class="app-icon" src="assets/img/marca-tento-icon.png" alt="" width="72" height="72">
+                <div>
+                  <h3 class="app-name" id="marca-tento-title"><a href="/marca-tento/">Marca Tento</a></h3>
+                  <p class="app-tagline">Placar de truco paulista</p>
+                </div>
+              </div>
+              <p class="app-description">
+                Substitui o feijão, o palito e o papel na mesa de truco. Um toque marca
+                o tento, os botões de Truco, Seis, Nove e Doze marcam as mãos trucadas,
+                e as regras de mão de onze e mão de ferro já vêm aplicadas.
+              </p>
+              <table class="data-table">
+                <caption class="visually-hidden">Ficha técnica do Marca Tento</caption>
+                <tbody>
+                  <tr><th scope="row">plataforma</th><td>iPhone, iOS 15 ou superior</td></tr>
+                  <tr><th scope="row">feito com</th><td>Flutter</td></tr>
+                  <tr><th scope="row">internet</th><td>não precisa</td></tr>
+                  <tr><th scope="row">dados coletados</th><td>nenhum</td></tr>
+                  <tr><th scope="row">versão</th><td>1.0.0</td></tr>
+                </tbody>
+              </table>
+              <div class="app-links">
+                <a class="btn" href="/marca-tento/">Abrir página do app</a>
+                <a class="btn btn-secondary" href="/marca-tento/#suporte">Suporte</a>
+                <a class="btn btn-secondary" href="/marca-tento/privacidade/">Privacidade</a>
+                <a class="btn btn-secondary" href="/marca-tento/termos/">Termos de uso</a>
+              </div>
+            </div>
+            <div class="app-gallery">
+              <img src="assets/img/marca-tento-1-partida.jpg" alt="Tela de partida do Marca Tento, com o placar das duas duplas" width="184" height="400" loading="lazy">
+              <img src="assets/img/marca-tento-2-mao-de-onze.jpg" alt="" width="184" height="400" loading="lazy">
+              <img src="assets/img/marca-tento-4-historico.jpg" alt="" width="184" height="400" loading="lazy">
+            </div>
+          </div>
+        </article>
+
+        <div class="next-app">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Os próximos apps entram aqui quando forem publicados.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="sobre-title">Sobre</h2>
+          </div>
+          <span class="section-path">~/sobre.md</span>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <div class="prose">
+              <p>
+                Trabalho do servidor até a tela: APIs em Node.js e TypeScript, apps de
+                desktop em Electron e apps móveis em Flutter. Gosto de software com
+                cara de ferramenta, que abre rápido, faz o que promete e sai do caminho.
+              </p>
+              <p>
+                Meus apps falam a mesma língua visual, monoespaçada e com um único
+                acento teal. Ela está documentada num guia de estilo que vale para
+                todos eles, inclusive para esta página.
+              </p>
+            </div>
+            <ul class="practices" aria-label="Como eu trabalho">
+              <li><span class="practice-name">performance</span><span class="practice-text">Tem alvo em número, medido a cada mudança.</span></li>
+              <li><span class="practice-name">privacidade</span><span class="practice-text">O app guarda só o que precisa, e no aparelho.</span></li>
+              <li><span class="practice-name">testes</span><span class="practice-text">Nada é dado como pronto sem a suíte passar.</span></li>
+            </ul>
+          </div>
+
+          <div class="stack-panel">
+            <div class="toolbar">stack.tsv</div>
+            <table class="data-table">
+              <caption class="visually-hidden">Tecnologias com que trabalho</caption>
+              <tbody>
+                <tr><th scope="row">linguagens</th><td>TypeScript, JavaScript, Dart</td></tr>
+                <tr><th scope="row">back-end</th><td>Node.js, NestJS, Fastify</td></tr>
+                <tr><th scope="row">mobile</th><td>Flutter</td></tr>
+                <tr><th scope="row">desktop</th><td>Electron, React</td></tr>
+                <tr><th scope="row">dados</th><td>PostgreSQL, Redis, Drizzle</td></tr>
+                <tr><th scope="row">qualidade</th><td>Vitest, Playwright</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <h2 class="contact-title" id="contato-title">Contato</h2>
+            <p class="contact-text">Dúvida sobre um app, proposta de trabalho ou só uma conversa sobre código. Respondo por e-mail.</p>
+            <div class="contact-email">
+              <a href="mailto:diegorobertoferreiraleite@gmail.com">diegorobertoferreiraleite@gmail.com</a>
+              <button class="icon-btn" type="button" data-copy-email aria-label="Copiar e-mail">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a class="btn" href="mailto:diegorobertoferreiraleite@gmail.com">Enviar e-mail</a>
+            <a class="btn btn-secondary" href="https://github.com/diegoroberto10" rel="me noopener">Ver GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="status-bar">
+    <div class="container">
+      <span class="status-item">© <span data-year>2026</span> Diego Roberto Ferreira Leite</span>
+      <span class="spacer"></span>
+      <span class="status-item"><span class="status-dot" aria-hidden="true"></span>1 app publicado</span>
+      <span class="status-item">pt-BR</span>
+      <span class="status-item">UTF-8</span>
+      <a class="status-item" href="https://github.com/diegoroberto10/diegoroberto10.github.io" rel="noopener">código-fonte</a>
+    </div>
+  </footer>
+
+  <!-- Command palette: componente do guia. O conteudo e montado por site.js. -->
+  <div class="command-palette-overlay" data-palette hidden>
+    <div class="command-palette" role="dialog" aria-modal="true" aria-label="Comandos">
+      <input class="command-palette-input" data-palette-input type="text" placeholder="Para onde ir ou o que fazer…" aria-label="Buscar comando" role="combobox" aria-expanded="true" aria-controls="palette-list" autocomplete="off" spellcheck="false">
+      <ul class="command-palette-list" id="palette-list" role="listbox" data-palette-list></ul>
+      <div class="command-palette-footer" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>↵</kbd> executar</span>
+        <span><kbd>esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" data-toasts aria-live="polite"></div>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

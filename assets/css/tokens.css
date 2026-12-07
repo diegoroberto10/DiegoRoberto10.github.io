@@ -1,0 +1,218 @@
+/*
+ * Tokens canonicos dos apps Data*. Este arquivo e a fonte de verdade dos
+ * valores: tokens.ts espelha os que precisam existir em JavaScript, e nenhum
+ * componente escreve um valor cru que exista aqui.
+ *
+ * Copie o arquivo inteiro para o app novo e importe-o antes de qualquer CSS de
+ * componente. Nao edite valores no app: divergencia se resolve no guia, com a
+ * razao registrada na tabela de docs/01-fundamentos.md.
+ *
+ * Dark e o default e mora em `:root` puro, entao a ausencia do atributo
+ * data-theme deixa o app escuro. O tema claro entra em
+ * `:root[data-theme='light']` e redeclara apenas o que muda com o tema — cor,
+ * sombra e realce. Geometria, tipografia e camada valem para os dois.
+ */
+
+:root {
+  /* --- Superficies -------------------------------------------------------
+   * Escada de quatro degraus, do fundo da janela para o elemento mais
+   * proximo do cursor. Os passos sao de ~8 pontos: o bastante para separar
+   * dois planos vizinhos sem que a interface pareca listrada.
+   *
+   * primary   fundo da janela e das areas de conteudo
+   * secondary paineis, barras, superficie de modal
+   * tertiary  controles em repouso (campo, botao secundario, chip)
+   * hover     realce sob o cursor, em qualquer um dos anteriores
+   * active    selecao persistente — teal escuro, nao um cinza mais claro,
+   *           para que "selecionado" nunca se confunda com "sob o cursor"
+   */
+  --bg-primary: #161616;
+  --bg-secondary: #1e1e1f;
+  --bg-tertiary: #262626;
+  --bg-hover: #303030;
+  --bg-active: #0a3a35;
+
+  /* --- Texto -------------------------------------------------------------
+   * Dois niveis, nao cinco. `secondary` e para o que acompanha o conteudo —
+   * rotulo, metadado, contagem —, nunca para o conteudo em si: o contraste
+   * dele contra `--bg-primary` fica abaixo de 4.5:1.
+   *
+   * `text-accent` e a versao clara do acento, para texto e icone; o
+   * `--accent` cheio e escuro demais para ler sobre fundo escuro.
+   * `text-on-accent` e o unico texto que pode ir por cima de `--accent`.
+   */
+  --text-primary: #cccccc;
+  --text-secondary: #969696;
+  --text-accent: #2dd4bf;
+  --text-on-accent: #ffffff;
+
+  /* --- Acento e semanticas -----------------------------------------------
+   * Um acento so, teal, que carrega a identidade da familia: e a cor do
+   * botao de acao, do foco, da borda da aba ativa e do divisor sob o cursor.
+   *
+   * `danger` e a cor do texto de erro; `danger-bg` e a do botao destrutivo —
+   * separadas porque o vermelho legivel sobre fundo escuro e claro demais
+   * para servir de fundo de botao com texto branco em cima.
+   */
+  --accent: #0f766e;
+  --accent-hover: #15897e;
+  --danger: #f44747;
+  --danger-bg: #b91c1c;
+  --success: #89d185;
+  --warning: #cca700;
+
+  /* --- Bordas, scrollbar e realce ----------------------------------------
+   * `--focus-ring` e um box-shadow inteiro, e nao so uma cor, para que todo
+   * campo do sistema receba exatamente o mesmo anel com uma linha de CSS.
+   * Ele acompanha uma troca de `border-color` para `--accent`; o anel
+   * sozinho e fraco demais sobre `--bg-tertiary`.
+   *
+   * `--overlay` e o scrim atras de modal e de command palette. Um valor so:
+   * dois scrims diferentes na mesma janela leem como profundidades
+   * diferentes, o que nao existe.
+   */
+  --border: #333333;
+  --scrollbar-bg: #161616;
+  --scrollbar-thumb: #3a3a3a;
+  --scrollbar-thumb-hover: #4b4b4b;
+  --selection-bg: rgba(45, 212, 191, 0.35);
+  --focus-ring: 0 0 0 2px rgba(45, 212, 191, 0.3);
+  --overlay: rgba(0, 0, 0, 0.5);
+  --json-number: #d19a66;
+
+  /* --- Tipografia --------------------------------------------------------
+   * A UI inteira e monoespacada, nao so o codigo. Isso e uma escolha de
+   * identidade da familia: numero de linha, tamanho de arquivo, contagem de
+   * registro e duracao de query alinham em coluna sem esforco, e o app inteiro
+   * fica com cara de ferramenta.
+   *
+   * Fonte do sistema, sem @font-face: sem download e sem decode de woff2 o
+   * primeiro paint nao espera nada. Fira Code e a primeira escolha; Menlo
+   * garante uma monoespacada em todo macOS.
+   *
+   * `--font-system` e a excecao: a sans do sistema, para os poucos lugares
+   * onde a monoespacada nao cabe — badge de duas ou tres letras, em que o
+   * avanco fixo desperdica largura demais.
+   *
+   * A escala e fechada. Se um valor novo parece necessario, o problema
+   * costuma ser hierarquia, nao tamanho.
+   */
+  --font-ui: 'Fira Code', Menlo, 'DejaVu Sans Mono', Consolas, 'Lucida Console', monospace;
+  --font-mono: var(--font-ui);
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-badge: 8px;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 14px;
+  --font-size-xl: 15px;
+
+  /* --- Geometria e movimento ---------------------------------------------
+   * O raio cresce com a superficie: quanto maior o elemento, mais raio ele
+   * aguenta antes de parecer arredondado demais.
+   *
+   * sm  chip, badge, alvo minusculo
+   * md  controle (botao, campo, celula de menu)
+   * lg  painel, pilula de aba, item de lista
+   * xl  modal, command palette, superficie flutuante grande
+   *
+   * As alturas sao as que fazem os paineis se alinharem atraves do split:
+   * toda barra de acao superior usa `--bar-height`, entao as bordas de baixo
+   * caem na mesma linha nos dois lados do divisor.
+   *
+   * `--transition-slow` tem curva de saida (nao `ease`) porque e a entrada de
+   * superficie — toast, popover: comeca rapido e freia, que e o que da a
+   * impressao de a coisa ter vindo de algum lugar.
+   */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --bar-height: 36px;
+  --titlebar-height: 40px;
+  --row-height: 26px;
+  --control-size: 28px;
+  --button-height: 32px;
+  --transition-fast: 0.12s ease;
+  --transition-base: 0.15s ease;
+  --transition-slow: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* --- Sombras e camadas -------------------------------------------------
+   * A sombra cresce com a distancia que a superficie esta do plano do app:
+   * tooltip encosta, modal flutua alto. E sombra e o unico sinal de elevacao
+   * — a superficie nao muda de cor por estar por cima.
+   *
+   * A escala de camada e nomeada porque numero solto vira leilao. Os degraus
+   * existem por uma razao cada:
+   *
+   * sticky   10    cabecalho de tabela fixo, sidebar
+   * panel    500   painel que desliza sobre o conteudo
+   * dropdown 1000  menu de contexto, date picker, command palette
+   * modal    2000  scrim + superficie de modal
+   * popover  2500  popover ancorado que nasce dentro de um modal
+   * menu     3000  menu de select e tooltip: precisam abrir por cima de modal
+   * toast    4000  notificacao, sempre acima de tudo
+   */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --z-sticky: 10;
+  --z-panel: 500;
+  --z-dropdown: 1000;
+  --z-modal: 2000;
+  --z-popover: 2500;
+  --z-menu: 3000;
+  --z-toast: 4000;
+}
+
+/*
+ * Tema claro. Redeclara so o que depende do tema; qualquer componente que
+ * referencie apenas tokens vira junto, sem uma linha de CSS especifica.
+ *
+ * A escada de superficies inverte de sentido mas mantem o papel de cada
+ * degrau: `primary` continua sendo o fundo da janela, `tertiary` continua
+ * sendo o controle em repouso. Componente nenhum precisa saber qual tema esta
+ * ativo.
+ */
+:root[data-theme='light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f5f7;
+  --bg-tertiary: #e9eaed;
+  --bg-hover: #e1e3e8;
+  --bg-active: #c7ece6;
+
+  /* O acento claro (`#2dd4bf`) desaparece sobre branco: aqui `text-accent`
+     assume o teal cheio, que e o mesmo valor de `--accent`. */
+  --text-primary: #1f2328;
+  --text-secondary: #5b626b;
+  --text-accent: #0f766e;
+  --text-on-accent: #ffffff;
+
+  /* `danger` e `danger-bg` colapsam no mesmo valor: sobre fundo claro o
+     vermelho que serve de fundo de botao tambem e legivel como texto. */
+  --accent: #0f766e;
+  --accent-hover: #0b5d56;
+  --danger: #cf222e;
+  --danger-bg: #cf222e;
+  --success: #1a7f37;
+  --warning: #9a6700;
+
+  /* A selecao troca de teal claro para teal cheio pelo mesmo motivo do
+     `text-accent`: a 35% sobre branco o claro nao marcava nada. */
+  --border: #d4d7dc;
+  --scrollbar-bg: #f0f0f0;
+  --scrollbar-thumb: #c2c6cc;
+  --scrollbar-thumb-hover: #adb2b9;
+  --selection-bg: rgba(15, 118, 110, 0.22);
+  --focus-ring: 0 0 0 2px rgba(15, 118, 110, 0.3);
+  --overlay: rgba(0, 0, 0, 0.35);
+  --json-number: #b35900;
+
+  /* Mesmas geometrias, opacidades bem menores: preto a 50% sobre fundo claro
+     nao le como elevacao, le como sujeira em volta da caixa. */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.14);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.22);
+}

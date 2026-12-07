@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada · Diego Roberto</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var light = saved ? saved === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (light) document.documentElement.dataset.theme = 'light';
+    })();
+  </script>
+  <!-- Caminhos absolutos: o GitHub Pages serve este arquivo em qualquer URL. -->
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <main class="hero" style="min-height: 100vh; display: flex; align-items: center;">
+    <div class="container">
+      <p class="hero-prompt"><span class="prompt-sign">$</span> cd ./esta-pagina</p>
+      <h1 class="hero-name">404</h1>
+      <p class="hero-role">Nenhum arquivo ou diretório com esse nome.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/">Voltar ao início</a>
+        <a class="btn btn-secondary" href="/#apps">Ver apps</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
