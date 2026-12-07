@@ -19,4 +19,6 @@ Exceções de site, registradas em `assets/css/site.css`: a janela rola (o `body
 - Texto do site em português com acentuação completa.
 - Comentários em CSS e JS em português sem acentuação, como no guia.
 - Dark é o default (sem atributo); claro é `data-theme='light'`.
-- Cada app tem sub página no próprio repositório (`/<repo>/`); aqui fica só o card.
+- Cada app tem pasta própria neste repositório (`/<app>/`, com `privacidade/` e `termos/`)
+  e um card na página inicial. O deploy publica só as pastas listadas em
+  `.github/workflows/pages.yml`.

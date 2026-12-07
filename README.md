@@ -36,18 +36,20 @@ Abra <http://localhost:8000>. Os links usam caminhos a partir da raiz (`/marca-t
 
 ## Publicar
 
-1. Crie o repositório público **`diegoroberto10.github.io`** no GitHub.
-2. Envie este diretório para a branch `main`.
-3. Em *Settings › Pages*, escolha *Deploy from a branch*, `main`, pasta `/ (root)`.
+O deploy é feito pelo workflow `.github/workflows/pages.yml` (*Settings › Pages* com
+fonte *GitHub Actions*): todo push na `main` publica o site. Só vão para o ar
+`index.html`, `404.html`, `.nojekyll`, `assets/` e as pastas dos apps; ao criar a pasta
+de um app novo, inclua-a no passo *Montar _site* do workflow.
 
 ## Adicionar um app
 
 1. Copie a pasta `marca-tento/` para `<nome-do-app>/` e troque textos, capturas, ficha
    técnica, política e termos. Os caminhos de abas, rodapé e breadcrumb são fixos em cada
    página: troque `/marca-tento/` pelo caminho novo.
-2. Na página inicial, copie o `<article class="app-panel">` em `index.html` e troque textos, ficha técnica,
+2. Inclua a pasta nova no `cp` do passo *Montar _site* em `.github/workflows/pages.yml`.
+3. Na página inicial, copie o `<article class="app-panel">` em `index.html` e troque textos, ficha técnica,
    ícone, capturas e links.
-3. Registre o app no array `APPS` de `assets/js/site.js`: ele alimenta o `ls apps/` e o
+4. Registre o app no array `APPS` de `assets/js/site.js`: ele alimenta o `ls apps/` e o
    `open` do terminal e os itens da command palette.
-4. Atualize os contadores ("1 app publicado" no rodapé, `apps_publicados` no
+5. Atualize os contadores ("1 app publicado" no rodapé, `apps_publicados` no
    `perfil.json` estático do terminal) e a tabela acima.
