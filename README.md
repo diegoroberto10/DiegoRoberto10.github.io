@@ -18,6 +18,7 @@ Google Play Console).
 ```
 index.html            página inicial: terminal, apps, sobre, contato
 404.html              página de erro servida pelo GitHub Pages
+favicon.ico           ícone da aba (16, 32 e 48 px), gerado do assets/img/favicon.svg
 assets/css/tokens.css cópia do data-style-guide — não edite
 assets/css/site.css   estilos do site
 assets/js/site.js     terminal interativo, command palette (⌘K), toast, tema
@@ -38,7 +39,7 @@ Abra <http://localhost:8000>. Os links usam caminhos a partir da raiz (`/marca-t
 
 O deploy é feito pelo workflow `.github/workflows/pages.yml` (*Settings › Pages* com
 fonte *GitHub Actions*): todo push na `main` publica o site. Só vão para o ar
-`index.html`, `404.html`, `.nojekyll`, `assets/` e as pastas dos apps; ao criar a pasta
+`index.html`, `404.html`, `favicon.ico`, `.nojekyll`, `assets/` e as pastas dos apps; ao criar a pasta
 de um app novo, inclua-a no passo *Montar _site* do workflow.
 
 ## Adicionar um app
