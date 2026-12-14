@@ -1188,8 +1188,11 @@ kbd {
 
 /* --- Documento legal --------------------------------------------------- */
 
+/* Paginas legais: hero e texto numa coluna so, na medida de leitura do
+   documento (68ch + recuo lateral do .container), centralizada na janela. */
+.container-doc { max-width: calc(68ch + 48px); }
+
 .doc-layout {
-  display: grid;
   /* So vertical: o recuo lateral vem do .container na mesma tag. */
   padding-top: 56px;
   padding-bottom: 96px;
