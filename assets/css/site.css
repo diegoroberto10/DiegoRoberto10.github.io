@@ -987,6 +987,7 @@ kbd {
 
 @media (max-width: 420px) {
   .brand-name { display: none; }
+  .title-bar .tab { padding: 0 7px; }
 }
 
 /* ======================================================================
@@ -1011,6 +1012,7 @@ kbd {
   position: relative;
   isolation: isolate;
   padding: 56px 0 0;
+  border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
 
@@ -1075,7 +1077,7 @@ kbd {
 .app-hero-meta .status { font-size: var(--font-size-sm); }
 
 /* Telefone em destaque, cortado pela borda de baixo do hero: a tela
-   "nasce" da barra de abas logo abaixo. */
+   "nasce" da linha que fecha o hero. */
 .app-hero-phone {
   width: 260px;
   height: 360px;
@@ -1089,40 +1091,6 @@ kbd {
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   box-shadow: var(--shadow-xl);
 }
-
-/* Abas do app: as pilulas do guia dentro de uma toolbar fixa. */
-.app-nav {
-  position: sticky;
-  top: var(--titlebar-height);
-  z-index: var(--z-sticky);
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.app-nav .container {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--bar-height);
-}
-
-.app-nav .tab { background: transparent; }
-.app-nav .tab.is-active { background: var(--bg-tertiary); }
-
-.app-nav-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-right: 8px;
-  padding-right: 12px;
-  border-right: 1px solid var(--border);
-  font-size: var(--font-size-sm);
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
-.app-nav-title img { width: 20px; height: 20px; border-radius: 5px; }
 
 .app-section { padding: 72px 0; border-bottom: 1px solid var(--border); }
 .app-section:last-of-type { border-bottom: none; }
@@ -1222,36 +1190,10 @@ kbd {
 
 .doc-layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 56px;
-  align-items: start;
   /* So vertical: o recuo lateral vem do .container na mesma tag. */
   padding-top: 56px;
   padding-bottom: 96px;
 }
-
-.doc-toc {
-  position: sticky;
-  top: calc(var(--titlebar-height) + var(--bar-height) + 24px);
-  font-size: var(--font-size-sm);
-}
-
-.doc-toc-title {
-  font-size: var(--font-size-xs);
-  color: var(--text-secondary);
-  margin-bottom: 8px;
-}
-
-.doc-toc ol { list-style: none; display: grid; gap: 2px; }
-
-.doc-toc a {
-  display: block;
-  padding: 4px 10px;
-  border-left: 1px solid var(--border);
-  color: var(--text-secondary);
-}
-
-.doc-toc a:hover { color: var(--text-primary); border-left-color: var(--accent); text-decoration: none; }
 
 .doc { max-width: 68ch; counter-reset: doc-section; }
 
@@ -1316,15 +1258,17 @@ kbd {
   .app-hero { padding-bottom: 40px; }
   .app-hero-copy { padding-bottom: 0; }
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .doc-toc { position: static; }
 }
 
+/* Abas do app na title bar: rotulo curto onde os tres completos nao cabem. */
+.tab .label-short { display: none; }
+
 @media (max-width: 640px) {
+  .tab .label-full { display: none; }
+  .tab .label-short { display: inline; }
   .app-hero { padding-top: 32px; }
   .app-hero .app-icon { width: 72px; height: 72px; border-radius: 16px; }
   .app-hero-head { gap: 14px; }
-  .app-nav-title { display: none; }
   .feature-grid { grid-template-columns: minmax(0, 1fr); }
   .split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .app-section { padding: 56px 0; }

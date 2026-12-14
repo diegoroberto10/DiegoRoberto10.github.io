@@ -101,9 +101,12 @@
     }
   }
 
-  // Secao da pagina inicial. Fora dela (pagina de app), navega para la.
+  // Secao da pagina inicial. Fora dela (pagina de app), navega para la: as
+  // paginas legais tambem tem um #contato, que nao e o da pagina inicial.
+  var IS_HOME = window.location.pathname === '/' || window.location.pathname === '/index.html';
+
   function goTo(hash) {
-    var target = $(hash);
+    var target = IS_HOME ? $(hash) : null;
     if (!target) {
       window.location.href = '/' + hash;
       return;
