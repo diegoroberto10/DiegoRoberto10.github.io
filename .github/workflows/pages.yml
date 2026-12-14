@@ -28,6 +28,10 @@ jobs:
         run: |
           mkdir _site
           cp -R index.html 404.html favicon.ico .nojekyll assets marca-tento _site/
+      # o Pages manda o navegador guardar CSS e JS por 10 min; trocar o ?v=dev
+      # pelo commit faz cada deploy aparecer na hora, sem cache antigo
+      - name: Versionar CSS e JS
+        run: find _site -name '*.html' -exec sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
