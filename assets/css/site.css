@@ -1216,9 +1216,10 @@ kbd {
 
 /* --- Documento legal --------------------------------------------------- */
 
-/* Paginas legais: hero e texto numa coluna so, na medida de leitura do
-   documento (68ch + recuo lateral do .container), centralizada na janela. */
-.container-doc { max-width: calc(68ch + 48px); }
+/* Paginas legais: hero e texto numa coluna so, centralizada na janela.
+   880px dao ~100 colunas da monoespacada: mais largo que a medida de
+   prosa, ainda confortavel para clausulas curtas. */
+.container-doc { max-width: 880px; }
 
 .doc-layout {
   /* So vertical: o recuo lateral vem do .container na mesma tag. */
@@ -1226,7 +1227,7 @@ kbd {
   padding-bottom: 96px;
 }
 
-.doc { max-width: 68ch; counter-reset: doc-section; }
+.doc { counter-reset: doc-section; }
 
 .doc-title {
   font-size: var(--font-size-title);
