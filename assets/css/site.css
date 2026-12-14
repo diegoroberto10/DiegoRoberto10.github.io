@@ -1186,6 +1186,34 @@ kbd {
 
 .legal-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 
+/* --- Visao geral do app: conteudo no eixo central ---------------------- */
+
+/* Hero em coluna unica: texto centralizado e o telefone embaixo, cortado
+   pela linha que fecha o hero. */
+.app-page .breadcrumb { justify-content: center; }
+
+.app-page .app-hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.app-page .app-hero-copy { padding-bottom: 0; }
+.app-page .app-hero-head { justify-content: center; text-align: left; }
+.app-page .app-hero-text { margin-left: auto; margin-right: auto; }
+.app-page .app-hero-meta,
+.app-page .hero-actions { justify-content: center; }
+
+.app-page .section-head { justify-content: center; text-align: center; }
+.app-page .section-lead { margin-left: auto; margin-right: auto; }
+
+/* As cinco capturas cabem na largura do container. Margem automatica nas
+   pontas centraliza a faixa sem cortar o inicio quando ela rola. */
+.app-page .shots li:first-child { margin-left: auto; }
+.app-page .shots li:last-child { margin-right: auto; }
+.app-page .shots img { width: 190px; }
+
 /* --- Documento legal --------------------------------------------------- */
 
 /* Paginas legais: hero e texto numa coluna so, na medida de leitura do
